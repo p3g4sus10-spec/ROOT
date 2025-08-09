@@ -1,0 +1,439 @@
+/* === RESET === */
+/* ==================================== */
+/* 1. Variables y Estilos Generales      */
+/* ==================================== */
+:root {
+    --color-black: #080808;
+    --color-dark-gray: #1a1a1a;
+    --color-medium-gray: #333333;
+    --color-light-gray: #f0f0f0;
+    --color-white: #ffffff;
+    --color-accent-red: #ff3333; /* Inspirado en el rojo Ducati */
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    --animation-duration: 0.8s;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-black);
+    color: var(--color-light-gray);
+    font-family: var(--font-family);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--color-white);
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 5rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+h3 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
+h4 { font-size: clamp(1.2rem, 2.5vw, 2rem); }
+
+a {
+    color: var(--color-white);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+p {
+    font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+    font-weight: 300;
+}
+
+/* ==================================== */
+/* 2. Encabezado y Navegación          */
+/* ==================================== */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem clamp(2rem, 5vw, 6rem);
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    background: transparent;
+    backdrop-filter: blur(10px);
+    transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.main-header.scrolled {
+    background-color: rgba(8, 8, 8, 0.8);
+}
+
+.logo {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+    gap: clamp(1rem, 2vw, 2.5rem);
+}
+
+.nav-menu a {
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    font-weight: 400;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.nav-menu a:hover {
+    color: var(--color-accent-red);
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-accent-red);
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+/* ==================================== */
+/* 3. Botones y Elementos Interactivos  */
+/* ==================================== */
+.whatsapp-btn, .contact-whatsapp-btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: transparent;
+    color: var(--color-white);
+    border: 2px solid var(--color-white);
+    text-transform: uppercase;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.whatsapp-btn:hover, .contact-whatsapp-btn:hover {
+    background-color: var(--color-accent-red);
+    border-color: var(--color-accent-red);
+    color: var(--color-white);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 51, 51, 0.3);
+}
+
+.whatsapp-icon {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="%23fff"><path d="M380.9 97.1C339.4 55.6 283.3 32 224.2 32c-121.7 0-220.2 98.5-220.2 220.2 0 39.9 10.9 78.4 31.8 112.5L34.1 475.2c-5.8 11.2 1.4 24.2 13.6 26.6 2.4.4 5.1.6 7.8.6 10.3 0 19.8-6.1 24.3-16.1l43.7-96.1c32.1 6.5 65.6 9.8 99.7 9.8 121.7 0 220.2-98.5 220.2-220.2 0-59.2-23.6-115.3-66-156.9zM224.2 367.6c-31.5 0-61.1-6.1-88.6-17.6l-3.3-1.4-33.3 73.1 77.2-16.1c27.5-11.5 56.6-17.6 86.9-17.6 90.9 0 164.7-73.8 164.7-164.7s-73.8-164.7-164.7-164.7c-44.5 0-86.4 17.4-117.8 48.8-31.4 31.4-48.8 73.3-48.8 117.8s17.4 86.4 48.8 117.8c31.4 31.4 73.3 48.8 117.8 48.8 1.4 0 2.8 0 4.2-.1z"/></svg>');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    vertical-align: middle;
+}
+
+/* ==================================== */
+/* 4. Layout de Secciones y Contenido   */
+/* ==================================== */
+.main-content {
+    min-height: 100vh;
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem clamp(2rem, 5vw, 6rem);
+    position: relative;
+    overflow: hidden;
+}
+
+/* ==================================== */
+/* 5. Sección Hero y Mystery Box        */
+/* ==================================== */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    gap: 2rem;
+    padding-top: 10rem;
+}
+
+.hero-title {
+    opacity: 0;
+    animation: fadeInWords 2s forwards;
+    margin-bottom: 2rem;
+}
+
+.hero-title span {
+    display: inline-block;
+    opacity: 0;
+    animation: fadeInWord 1s forwards;
+}
+
+.hero-title span:nth-child(1) { animation-delay: 0.5s; }
+.hero-title span:nth-child(2) { animation-delay: 1.0s; }
+.hero-title span:nth-child(3) { animation-delay: 1.5s; }
+.hero-title span:nth-child(4) { animation-delay: 2.0s; }
+
+@keyframes fadeInWord {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mystery-box-container {
+    padding-top: 4rem;
+}
+
+.mystery-box {
+    position: relative;
+    padding: clamp(2rem, 5vw, 5rem);
+    border: 1px solid var(--color-medium-gray);
+    border-radius: 1rem;
+    max-width: 800px;
+    text-align: center;
+    background: var(--color-dark-gray);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.2);
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeInBox 1s forwards 2.5s;
+}
+
+.mystery-box:hover {
+    transform: scale(1.0);
+}
+
+@keyframes fadeInBox {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.mystery-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+    opacity: 0.5;
+    animation: glowEffect 5s infinite linear;
+}
+
+@keyframes glowEffect {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.box-title {
+    color: var(--color-accent-red);
+    margin-bottom: 1rem;
+}
+
+.box-description {
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ==================================== */
+/* 6. Sección de Servicios              */
+/* ==================================== */
+.services-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    min-height: auto;
+    padding: 10rem clamp(2rem, 5vw, 6rem);
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.services-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.service-island {
+    position: relative;
+    padding: 3rem 2rem;
+    background: var(--color-dark-gray);
+    border: 1px solid var(--color-medium-gray);
+    border-radius: 0.5rem;
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transform: translateY(0);
+}
+
+.service-island:hover {
+    transform: translateY(-10px);
+    background: var(--color-medium-gray);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-color: var(--color-accent-red);
+}
+
+.service-title {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+}
+
+.service-desc {
+    font-size: 0.9rem;
+    color: var(--color-light-gray);
+    opacity: 0.8;
+}
+
+/* ==================================== */
+/* 7. Otras Secciones                   */
+/* ==================================== */
+.manifesto-section, .contact-section, .footer {
+    min-height: auto;
+    padding: 10rem clamp(2rem, 5vw, 6rem);
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.manifesto-section.visible, .contact-section.visible, .footer.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+    
+.manifesto-section .manifesto-text {
+    max-width: 800px;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    line-height: 1.8;
+    margin-top: 2rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-section {
+    min-height: 80vh;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 600px;
+    margin-top: 3rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 1rem;
+    border: 1px solid var(--color-medium-gray);
+    background: var(--color-dark-gray);
+    color: var(--color-white);
+    font-family: var(--font-family);
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    transition: border-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--color-accent-red);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.contact-form button {
+    padding: 1rem;
+    background-color: var(--color-accent-red);
+    color: var(--color-white);
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+    background-color: #e02828;
+}
+
+.contact-whatsapp-btn {
+    margin-top: 2rem;
+}
+
+.footer {
+    min-height: 20vh;
+    text-align: center;
+    padding-top: 5rem;
+    font-size: 0.9rem;
+    color: var(--color-medium-gray);
+}
+
+/* ==================================== */
+/* 8. Media Queries (Responsivo)        */
+/* ==================================== */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem clamp(1rem, 4vw, 2rem);
+    }
+
+    .nav-menu ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1rem;
+    }
+
+    .hero-section {
+        min-height: 80vh;
+    }
+
+    .services-section {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
